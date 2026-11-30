@@ -1,0 +1,31 @@
+name: Household build
+
+# The household's fork: its branches and tags are proved on Linux in the Swift image its servers build in,
+# since Apple's own workflow runs on pushes to main alone.
+on:
+  push:
+    branches: ['household/**']
+    tags: ['*-household.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Swift 6.3.3 on Linux
+    runs-on: ubuntu-latest
+    container: swift:6.3.3-noble
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Swift build
+        run: swift build --build-tests
+      - name: Swift test
+        run: swift test --skip-build
+      - name: The resolved swift-crypto is 4
+        run: grep -A4 '"identity" : "swift-crypto"' Package.resolved | grep -q '"version" : "4\.'

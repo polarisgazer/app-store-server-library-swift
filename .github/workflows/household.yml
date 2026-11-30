@@ -28,4 +28,5 @@ jobs:
       - name: Swift test
         run: swift test --skip-build
       - name: The resolved swift-crypto is 4
-        run: grep -A4 '"identity" : "swift-crypto"' Package.resolved | grep -q '"version" : "4\.'
+        run: |
+          grep -A4 '"identity" : "swift-crypto"' Package.resolved | grep -q '"version" : "4\.'
